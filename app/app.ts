@@ -5,6 +5,7 @@ import Application from 'ember-strict-application-resolver';
 import Router from './router';
 import PageTitleService from 'ember-page-title/services/page-title';
 import './styles/app.css';
+import 'virtual:uno.css';
 
 const routes = import.meta.glob('./routes/**/*.ts', { eager: true });
 const templates = import.meta.glob('./templates/**/*.gts', { eager: true });
