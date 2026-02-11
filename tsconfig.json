@@ -4,8 +4,10 @@
   "compilerOptions": {
     "allowJs": true,
     "paths": {
-      "uno-fun/tests/*": ["./tests/*"],
-      "uno-fun/*": ["./app/*"],
+      "#app/*": ["./app/*"],
+      "#components/*": ["./app/components/*"],
+      "#services/*": ["./app/services/*"],
+      "#tests/*": ["./tests/*"],
       "*": ["./types/*"]
     },
     "types": [
