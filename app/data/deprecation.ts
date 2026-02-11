@@ -9,6 +9,7 @@ export interface Deprecation {
   title: string;
   since: string;
   until: string;
+  displayId: string | null;
   [Type]: 'deprecation';
 }
 
@@ -20,5 +21,6 @@ export const DeprecationSchema = withDefaults({
     { name: 'title', kind: 'field' },
     { name: 'since', kind: 'field' },
     { name: 'until', kind: 'field' },
+    { name: 'displayId', kind: 'field' },
   ],
 });

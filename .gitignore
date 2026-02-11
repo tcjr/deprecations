@@ -2,6 +2,9 @@
 /dist/
 /tmp/
 
+# generated data
+/public/api/
+
 # dependencies
 /node_modules/
 
