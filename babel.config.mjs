@@ -1,8 +1,16 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setConfig as warpDriveSetConfig } from '@warp-drive/core/build-config';
 import { buildMacros } from '@embroider/macros/babel';
 
-const macros = buildMacros();
+const macros = buildMacros({
+  configure: (config) => {
+    warpDriveSetConfig(config, {
+      // for universal apps this MUST be at least 5.6
+      compatWith: '5.6',
+    });
+  },
+});
 
 export default {
   plugins: [

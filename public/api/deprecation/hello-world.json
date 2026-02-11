@@ -1,0 +1,13 @@
+{
+  "data": {
+    "type": "deprecation",
+    "id": "hello-world",
+    "attributes": {
+      "html": "<p>Hello World</p>",
+      "content": "Hello World",
+      "title": "HelloWorld",
+      "since": "1.13",
+      "until": "7.0.0"
+    }
+  }
+}
