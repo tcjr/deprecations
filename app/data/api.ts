@@ -2,6 +2,14 @@ import { withResponseType } from '@warp-drive/core/request';
 import type { Deprecation } from '#app/data/deprecation.ts';
 import type { Project } from '#app/data/project.ts';
 
+/** Builds a request to fetch all deprecations. */
+export function getDeprecations() {
+  return withResponseType<Deprecation[]>({
+    url: `/api/deprecation.json`,
+    method: 'GET',
+  });
+}
+
 /** Builds a request to fetch a single deprecation by id. */
 export function getDeprecation(id: string) {
   return withResponseType<Deprecation>({
