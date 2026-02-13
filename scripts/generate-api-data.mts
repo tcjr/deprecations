@@ -35,6 +35,8 @@ const DEPRECATION_OUTPUT_SUBDIR = 'deprecation';
 const TYPE_NAME = 'deprecation';
 const SPECIAL_DEFAULT_PROJECT_NAME = 'ember';
 
+const allData: any[] = [];
+
 interface FrontMatter {
   title: string;
   until?: string;
@@ -89,6 +91,8 @@ async function processMarkdownFile(filePath: string) {
     },
   };
 
+  allData.push(jsonApiObject.data);
+
   const outputDirPath = path.join(JSON_OUTPUT_DIR, DEPRECATION_OUTPUT_SUBDIR);
   await fs.mkdir(outputDirPath, { recursive: true });
 
@@ -102,6 +106,22 @@ async function processMarkdownFile(filePath: string) {
   console.log(`Generated: ${outputFilePath}`);
 }
 
-traverseAndProcess(INPUT_DIR)
+async function main() {
+  await traverseAndProcess(INPUT_DIR);
+
+  const allJsonApiObject = {
+    data: allData,
+  };
+
+  const outputFilePath = path.join(JSON_OUTPUT_DIR, 'deprecation.json');
+  await fs.writeFile(
+    outputFilePath,
+    JSON.stringify(allJsonApiObject, null, 2),
+    'utf-8',
+  );
+  console.log(`Generated: ${outputFilePath}`);
+}
+
+main()
   .then(() => console.log('API data generation complete.'))
   .catch((error) => console.error('Error generating API data:', error));
