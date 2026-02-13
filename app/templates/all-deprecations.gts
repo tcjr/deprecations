@@ -5,6 +5,7 @@ import type { Future } from '@warp-drive/core/request';
 import type { Deprecation } from '#app/data/deprecation.ts';
 import type { TOC } from '@ember/component/template-only';
 import { LinkTo } from '@ember/routing';
+import DeprecationListItem from '#app/components/deprecation-list-item.gts';
 
 interface AllDeprecationsSignature {
   Args: {
@@ -23,16 +24,19 @@ interface AllDeprecationsSignature {
         All Deprecations:
         {{response.data.length}}
       </div>
-      <ul>
+      <ol>
         {{#each response.data as |deprecation|}}
           <li>
-            {{deprecation.title}}
+            {{!-- {{deprecation.title}}
             (<LinkTo @route="id" @model={{deprecation.id}}>
               {{~deprecation.id~}}
-            </LinkTo>)
+            </LinkTo>) --}}
+            <div class="pb-4">
+              <DeprecationListItem @deprecation={{deprecation}} />
+            </div>
           </li>
         {{/each}}
-      </ul>
+      </ol>
     </:content>
 
     <:error as |error|>
