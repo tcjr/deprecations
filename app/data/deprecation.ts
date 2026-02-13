@@ -10,6 +10,7 @@ export interface Deprecation {
   since: string;
   until: string;
   displayId: string | null;
+  project: 'ember' | 'ember-cli' | 'ember-data';
   [Type]: 'deprecation';
 }
 
@@ -22,5 +23,6 @@ export const DeprecationSchema = withDefaults({
     { name: 'since', kind: 'field' },
     { name: 'until', kind: 'field' },
     { name: 'displayId', kind: 'field' },
+    { name: 'project', kind: 'field' },
   ],
 });
