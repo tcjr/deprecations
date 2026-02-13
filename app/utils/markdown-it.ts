@@ -111,26 +111,27 @@ function transformerMetaFilename(
 md.use(
   await Shiki({
     langs: [
-      'typescript',
-      'javascript',
-      'js',
-      'ts',
-      'json',
-      'hbs',
-      'handlebars',
-      'glimmer-js',
-      'glimmer-ts',
+      'bash',
+      'css',
       'gjs',
       'gts',
-      'css',
+      'handlebars',
       'html',
+      'javascript',
+      'js',
+      'json',
+      // 'plaintext' <- used in our data, but not a valid language
+      'shell',
+      //'text', <- used in our data, but not a valid language
+      'ts',
+      'typescript',
     ],
     themes: {
       light: 'github-light',
       dark: 'github-dark',
     },
     defaultColor: 'light-dark()',
-    transformers: [transformerMetaFilename({ verbose: true })],
+    transformers: [transformerMetaFilename({ verbose: false })],
   })
 );
 

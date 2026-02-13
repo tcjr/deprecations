@@ -26,6 +26,9 @@ import n from 'eslint-plugin-n';
 
 import babelParser from '@babel/eslint-parser/experimental-worker';
 
+import markdown from '@eslint/markdown';
+import frontmatterSchema from 'eslint-plugin-markdown-frontmatter-schema';
+
 const parserOptions = {
   esm: {
     js: {
@@ -116,6 +119,38 @@ export default defineConfig([
       globals: {
         ...globals.node,
       },
+    },
+  },
+  /**
+   * Content markdown files
+   */
+  {
+    language: 'markdown/gfm',
+    plugins: {
+      markdown,
+      'frontmatter-schema': frontmatterSchema,
+    },
+    languageOptions: { frontmatter: 'yaml' },
+    files: ['content/**/*.md'],
+    rules: {
+      'frontmatter-schema/frontmatter-schema': [
+        'error',
+        {
+          defaultSchema: {
+            type: 'object',
+            properties: {
+              title: { type: 'string' },
+              since: { type: 'string' },
+              until: { type: 'string' },
+              displayId: { type: 'string' },
+            },
+            required: ['title', 'since', 'until'],
+          },
+        },
+      ],
+
+      // Rule added to overcome a bug https://github.com/eslint/json/issues/56
+      'no-irregular-whitespace': 'off',
     },
   },
 ]);
