@@ -28,6 +28,7 @@ then it should be excluded from the filename and id.  Examples:
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import matter from 'gray-matter';
+import semver from 'semver';
 
 const INPUT_DIR = './content';
 const JSON_OUTPUT_DIR = './public/api';
@@ -42,6 +43,17 @@ interface FrontMatter {
   until?: string;
   since?: string;
   displayId?: string;
+}
+
+function fixVersionString(version?: string | null) {
+  if (!version) {
+    return version;
+  }
+  const fixed = semver.valid(semver.coerce(version));
+  if (!fixed) {
+    return version;
+  }
+  return fixed;
 }
 
 async function traverseAndProcess(dirPath: string) {
@@ -83,8 +95,8 @@ async function processMarkdownFile(filePath: string) {
       type: TYPE_NAME,
       attributes: {
         title: frontMatter.title,
-        until: frontMatter.until || null,
-        since: frontMatter.since || null,
+        until: fixVersionString(frontMatter.until),
+        since: fixVersionString(frontMatter.since),
         displayId: frontMatter.displayId || null,
         content: content,
       },
