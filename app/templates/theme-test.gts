@@ -64,7 +64,8 @@
         <figure class="bg-base-content aspect-2/1">
           <img
             {{! src="https://emberjs.com/images/brand/ember-1c-on-dark-bg.svg" }}
-            src="https://emberjs.com/images/brand/ember-4c.svg"
+            {{! src="https://emberjs.com/images/brand/ember-4c.svg" }}
+            src="/images/ember-new-red.svg"
             alt="Ember"
           />
         </figure>

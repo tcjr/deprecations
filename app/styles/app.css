@@ -7,23 +7,22 @@
   prefersdark: false;
   color-scheme: 'light';
 
-  --color-base-100: oklch(1, 0, 0);
-  --color-base-200: oklch(0.9722 0.0034 247.86);
-  --color-base-300: oklch(0.948 0.0063 255.48);
+  --color-base-100: oklch(0.994 0 0);
+  --color-base-200: oklch(0.9805 0.0066 28.83);
+  --color-base-300: oklch(0.9429 0.0045 34.31);
   --color-base-content: oklch(0.2478 0 0);
 
-  /* brand orange */
-  --color-primary: oklch(0.6212 0.1856 31.01);
-  --color-primary-content: oklch(0.9116 0.0455 26.39);
+  --color-primary: oklch(0.5825 0.2078 29.77);
+  --color-primary-content: oklch(0.9805 0.0066 28.83);
 
   --color-secondary: oklch(0.5645 0.171257 252.4634);
-  --color-secondary-content: oklch(0.9731 0.0312 201.55);
+  --color-secondary-content: oklch(0.9805 0.0066 28.83);
 
-  --color-accent: oklch(0.6366 0.1435 147.43);
-  --color-accent-content: oklch(0.9402 0.0627 161.32);
+  --color-accent: oklch(0.8556 0.1555 87.18);
+  --color-accent-content: oklch(0.2478 0 0);
 
   --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-neutral-content: oklch(0.9805 0.0066 28.83);
 
   --color-info: oklch(0.945 0.0223 254.39);
   --color-info-content: oklch(21% 0.006 285.885);
