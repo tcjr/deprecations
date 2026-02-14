@@ -24,6 +24,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import matter from 'gray-matter';
 import semver from 'semver';
+import { intro, outro, tasks } from '@clack/prompts';
 
 const INPUT_DIR = './content';
 const JSON_OUTPUT_DIR = './public/api';
@@ -70,10 +71,7 @@ async function processDeprecationMdFile(filePath: string) {
   const frontMatter = data as FrontMatter;
   const content = rawMD.trim();
 
-  // Generate ID from file path:
-  //  content/anything/v99/foo.md -> anything-foo
-  //  content/ember-cli/v4/foo.md -> foo
-  //  content/ember/v4/foo.md -> foo
+  // Generate ID from file path
   const relativePath = path.relative(INPUT_DIR, filePath);
   const pathParts = relativePath.split(path.sep);
   const projectNamePart = pathParts[0];
@@ -107,28 +105,45 @@ async function processDeprecationMdFile(filePath: string) {
     'utf-8',
   );
 
-  console.log(`Generated: ${outputFilePath}`);
+  //console.log(`Generated: ${outputFilePath}`);
+}
+
+async function buildComboFile<T>(data: T[], filename: string) {
+  const comboJsonApiObject = {
+    data: data,
+  };
+
+  await fs.writeFile(
+    filename,
+    JSON.stringify(comboJsonApiObject, null, 2),
+    'utf-8',
+  );
 }
 
 async function main() {
-  await traverseAndProcessDeprecations(INPUT_DIR);
+  intro(`Building JSON:API data from markdown content`);
 
-  const allJsonApiObject = {
-    data: allData,
-  };
+  await tasks([
+    {
+      title: 'Creating deprecations JSON',
+      task: async () => {
+        await traverseAndProcessDeprecations(INPUT_DIR);
+        return `Created ${allData.length} deprecation JSON files`;
+      },
+    },
+    {
+      title: 'Creating combo',
+      task: async () => {
+        await buildComboFile(
+          allData,
+          path.join(JSON_OUTPUT_DIR, 'deprecation.json'),
+        );
+        return 'Created combined deprecations file';
+      },
+    },
+  ]);
 
-  const allDeprecationsOutputFilePath = path.join(
-    JSON_OUTPUT_DIR,
-    'deprecation.json',
-  );
-  await fs.writeFile(
-    allDeprecationsOutputFilePath,
-    JSON.stringify(allJsonApiObject, null, 2),
-    'utf-8',
-  );
-  console.log(`Generated: ${allDeprecationsOutputFilePath}`);
+  outro(`JSON:API data created: ${JSON_OUTPUT_DIR}`);
 }
 
-main()
-  .then(() => console.log('API data generation complete.'))
-  .catch((error) => console.error('Error generating API data:', error));
+main().catch((error) => console.error('Error generating API data:', error));
