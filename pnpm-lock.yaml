@@ -185,6 +185,9 @@ importers:
       eslint-plugin-qunit:
         specifier: ^8.2.5
         version: 8.2.6(eslint@9.39.2(jiti@2.6.1))
+      fuzziersort:
+        specifier: ^4.0.1
+        version: 4.0.1
       globals:
         specifier: ^16.5.0
         version: 16.5.0
@@ -3674,6 +3677,9 @@ packages:
   fuse.js@7.1.0:
     resolution: {integrity: sha512-trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ==}
     engines: {node: '>=10'}
+
+  fuzziersort@4.0.1:
+    resolution: {integrity: sha512-TdSHpynJDVj1nFXkvrL225ctzAScwv2/27W5808MkJDNlKuB3gMK2uD4hKluCXAUOSYHyUia/a3vutCAPV/WTQ==}
 
   gauge@4.0.4:
     resolution: {integrity: sha512-f9m+BEN5jkg6a0fZjleidjN51VE1X+mPFQ2DJ0uv1V39oCLCbsGe6yjbBnp7eK7z/+GAon99a3nHuqbuuthyPg==}
@@ -10613,6 +10619,8 @@ snapshots:
   function-bind@1.1.2: {}
 
   fuse.js@7.1.0: {}
+
+  fuzziersort@4.0.1: {}
 
   gauge@4.0.4:
     dependencies:

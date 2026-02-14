@@ -16,9 +16,7 @@ export interface DateForVersionSignature {
 
 export default class DateForVersion extends Component<DateForVersionSignature> {
   get dateParts() {
-    console.log('parsing date for version', this.args.version);
     const iso = getDateForVersion(this.args.version);
-    console.log('date is', iso);
 
     const date = new Date(iso);
     const terse = new Intl.DateTimeFormat().format(date);

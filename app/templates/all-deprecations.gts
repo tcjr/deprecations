@@ -5,6 +5,10 @@ import type { Future } from '@warp-drive/core/request';
 import type { Deprecation } from '#app/data/deprecation.ts';
 import DeprecationListItem from '#app/components/deprecation-list-item.gts';
 import Component from '@glimmer/component';
+import { on } from '@ember/modifier';
+import { tracked } from '@glimmer/tracking';
+import FilteredDeprecations from '#app/components/filtered-deprecations.gts';
+import SearchIcon from '#app/components/icons/search.gts';
 
 interface AllDeprecationsSignature {
   Args: {
@@ -14,42 +18,52 @@ interface AllDeprecationsSignature {
   };
 }
 
-interface FilteredDeprecationsSignature {
-  Args: {
-    unfiltered: Deprecation[];
-  };
-  Blocks: {
-    default: [filteredItems: Deprecation[]];
-  };
-}
-class FilteredDeprecations extends Component<FilteredDeprecationsSignature> {
-  get filteredItems() {
-    return this.args.unfiltered.toReversed();
-  }
-
-  <template>{{yield this.filteredItems}}</template>
-}
-
 export default class AllDeprecations extends Component<AllDeprecationsSignature> {
+  @tracked searchText: string = '';
+
+  searchInput = (evt: Event) => {
+    const searchText = (evt.target as HTMLInputElement).value;
+    console.log('SEARCH: ', searchText);
+    this.searchText = searchText;
+  };
+
   <template>
     {{pageTitle "Deprecations"}}
     <Request @request={{@model.deprecations}}>
       <:loading> <h2>Loading deprecations...</h2> </:loading>
       <:content as |response|>
 
-        <FilteredDeprecations @unfiltered={{response.data}} as |deprecations|>
+        <label class="input">
+          <SearchIcon />
+          <input
+            type="search"
+            placeholder="Search"
+            {{on "input" this.searchInput}}
+          />
+        </label>
 
-          <div>
+        <FilteredDeprecations
+          @unfiltered={{response.data}}
+          @search={{this.searchText}}
+          as |deprecations rawresults|
+        >
+          {{log "Filtered raw results" rawresults}}
+
+          <div class="py-4">
             Deprecations:
             {{deprecations.length}}
             /
             {{response.data.length}}
           </div>
           <ol>
-            {{#each deprecations as |deprecation|}}
+            {{#each rawresults as |rawresult|}}
+              {{!log "raw result" rawresult}}
               <li>
+                {{#if rawresult.exact}}
+                  <div>EXACT MATCH</div>
+                {{/if}}
                 <div class="pb-4">
-                  <DeprecationListItem @deprecation={{deprecation}} />
+                  <DeprecationListItem @deprecation={{rawresult.deprecation}} />
                 </div>
               </li>
             {{/each}}

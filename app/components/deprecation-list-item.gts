@@ -23,7 +23,6 @@ export default class DeprecationListItem extends Component<DeprecationListItemSi
   <template>
     <article
       class="group bg-base-200 border border-base-content/50 rounded-lg p-6 transition-[border-color,background-color] duration-200 hover:border-base-content hover:bg-base-300 relative"
-      style="animation-delay: 0.04s;"
       ...attributes
     >
       <div class="mb-2 flex flex-row items-baseline justify-start gap-2">

@@ -99,6 +99,7 @@
     "eslint-plugin-markdown-frontmatter-schema": "^0.0.1",
     "eslint-plugin-n": "^17.23.2",
     "eslint-plugin-qunit": "^8.2.5",
+    "fuzziersort": "^4.0.1",
     "globals": "^16.5.0",
     "gray-matter": "^4.0.3",
     "markdown-it": "^14.1.1",
