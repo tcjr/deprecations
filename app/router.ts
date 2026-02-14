@@ -10,4 +10,5 @@ Router.map(function () {
   this.route('id', { path: 'id/:deprecation_id' });
   this.route('all-deprecations');
   this.route('projects');
+  this.route('theme-test');
 });
