@@ -1,24 +1,33 @@
 /*
-This script is used to generate the JSON files for the API.
-It traverses the files in the `content` directory and builds JSON files in the
-`public/api` directory.  For every markdown file, it will create a JSON file in
-the `public/api/deprecation` directory in the JSON:API format.
-
-The markdown files have YAML front matter that is used to populate some of the
-JSON attributes.  The JSON attributes are mapped for title, until, since, and 
-displayId. The markdown content of the file should be added to the JSON with
-an attribute with the name `content`
-
-Every JSON object should have an id that is built from the original markdown
-filename. For example,
-
-- Original markdown file: ./content/my-project/v1/one.md
-- JSON:API file: ./public/api/deprecation/my-project-one.json
-
-Note how the filename uses only the top-level directory (my-project) and the
-md base filename (one), but does NOT use the middle part (v1).
-
-*/
+ * This script is used to generate the JSON files for the API.
+ * It traverses the files in the `content` directory and builds JSON files in the
+ * `public/api` directory.  For every markdown file, it will create a JSON file in
+ * the `public/api/deprecation` directory in the JSON:API format.
+ *
+ * The markdown files have YAML front matter that is used to populate some of the
+ * JSON attributes.  The JSON attributes are mapped for title, until, since, and
+ * displayId. The markdown content of the file should be added to the JSON with
+ * an attribute with the name `content`.  The project attribute comes from the
+ * directory. The id comes from the base filename, for example:
+ *
+ * - Original markdown file: ./content/my-project/v1/one-thing.md
+ * - JSON:API file: ./public/api/deprecation/one-thing.json
+ * - JSON:
+ * {
+ *   "data": {
+ *     "id": "one-thing",
+ *     "type": "deprecation",
+ *     "attributes": {
+ *       "project": "my-project",
+ *       "content": ... markdown ...,
+ *       ... other fields from frontmatter (since, until, etc) ...
+ *     }
+ *   }
+ * }
+ *
+ * NOTE: The filename uses only the top-level directory ("my-project") and the
+ * md base filename ("one"), but does NOT use the middle part ("v1").
+ */
 
 import * as fs from 'fs/promises';
 import * as path from 'path';
