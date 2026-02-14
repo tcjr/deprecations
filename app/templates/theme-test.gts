@@ -5,20 +5,23 @@
       theme.</p>
 
     <div class="divider my-8">Buttons</div>
-    <button class="btn">Default</button>
-    <button class="btn btn-neutral">Neutral</button>
-    <button class="btn btn-primary">Primary</button>
-    <button class="btn btn-secondary">Secondary</button>
-    <button class="btn btn-accent">Accent</button>
-    <button class="btn btn-ghost">Ghost</button>
-    <button class="btn btn-link">Link</button>
+    <button type="button" class="btn">Default</button>
+    <button type="button" class="btn btn-neutral">Neutral</button>
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-accent">Accent</button>
+    <button type="button" class="btn btn-ghost">Ghost</button>
+    <button type="button" class="btn btn-link">Link</button>
 
     <div class="divider my-8">Outline Buttons</div>
-    <button class="btn btn-outline">Default</button>
-    <button class="btn btn-outline btn-neutral">Neutral</button>
-    <button class="btn btn-outline btn-primary">Primary</button>
-    <button class="btn btn-outline btn-secondary">Secondary</button>
-    <button class="btn btn-outline btn-accent">Accent</button>
+    <button type="button" class="btn btn-outline">Default</button>
+    <button type="button" class="btn btn-outline btn-neutral">Neutral</button>
+    <button type="button" class="btn btn-outline btn-primary">Primary</button>
+    <button
+      type="button"
+      class="btn btn-outline btn-secondary"
+    >Secondary</button>
+    <button type="button" class="btn btn-outline btn-accent">Accent</button>
 
     <div class="divider my-8">Links</div>
 
@@ -74,8 +77,8 @@
           <p>A card component has a figure, a body part, and inside body there
             are title and actions parts</p>
           <div class="card-actions justify-end">
-            <button class="btn btn-primary btn-sm">Do It</button>
-            <button class="btn btn-sm">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm">Do It</button>
+            <button type="button" class="btn btn-sm">Cancel</button>
           </div>
         </div>
       </div>
@@ -92,8 +95,8 @@
           <p>A card component has a figure, a body part, and inside body there
             are title and actions parts</p>
           <div class="card-actions justify-end">
-            <button class="btn btn-primary btn-sm">Do It</button>
-            <button class="btn btn-ghost btn-sm">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm">Do It</button>
+            <button type="button" class="btn btn-ghost btn-sm">Cancel</button>
           </div>
         </div>
       </div>
@@ -110,8 +113,8 @@
           <p>A card component has a figure, a body part, and inside body there
             are title and actions parts</p>
           <div class="card-actions justify-end">
-            <button class="btn btn-primary btn-sm">Do It</button>
-            <button class="btn btn-link btn-sm">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm">Do It</button>
+            <button type="button" class="btn btn-link btn-sm">Cancel</button>
           </div>
         </div>
       </div>

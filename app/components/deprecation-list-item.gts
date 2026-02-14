@@ -2,8 +2,6 @@ import type { Deprecation } from '#app/data/deprecation.ts';
 import { LinkTo } from '@ember/routing';
 import Component from '@glimmer/component';
 import DateForVersion from '#components/date-for-version.gts';
-import { on } from '@ember/modifier';
-import { fn } from '@ember/helper';
 
 export interface DeprecationListItemSignature {
   Args: {
@@ -37,61 +35,53 @@ export default class DeprecationListItem extends Component<DeprecationListItemSi
             {{@deprecation.id}}
           </LinkTo>
         </h3>
+        <div
+          class="badge badge-primary badge-outline badge-sm"
+        >{{@deprecation.project}}</div>
+
       </div>
-      <div class="flex flex-row justify-start items-start gap-8">
+      <div class="flex flex-row justify-between items-start gap-8">
         <div>
           <p class="text-md text-base-content/60 line-clamp-2 mb-3">
             {{@deprecation.title}}
           </p>
 
-          <div class="text-sm text-base-content/60 mb-2">
+          <div class="text-sm text-base-content/60 mb-2 font-mono">
             Deprecated in
-            <button
-              class="btn btn-xs"
-              type="button"
-              {{on "click" (fn this.toggleSinceVersion @deprecation.since)}}
-            >
-              <span class="font-mono">
-                v{{@deprecation.since}}
-              </span>
-            </button>
+            <span
+              class="border border-base-content/60 rounded px-1"
+            >v{{@deprecation.since~}}</span>
             {{#if @deprecation.since}}
               <span>
                 <DateForVersion
                   @version={{@deprecation.since}}
                   as |date display|
                 >
-                  released
+                  (released
                   <span class="font-mono"><time
                       datetime={{date}}
-                    >{{display}}</time></span>
+                    >{{display}}</time></span>)
                 </DateForVersion>
               </span>
             {{/if}}
           </div>
 
-          <div class="text-sm text-base-content/60">
+          <div class="text-sm text-base-content/60 font-mono">
             {{#if @deprecation.until}}
               Removed in
-              <button
-                class="btn btn-xs"
-                type="button"
-                {{on "click" (fn this.toggleUntilVersion @deprecation.since)}}
-              >
-                <span class="font-mono">
-                  v{{@deprecation.until}}
-                </span>
-              </button>
+              <span class="border border-base-content/60 rounded px-1">
+                v{{@deprecation.until~}}
+              </span>
               {{#if @deprecation.until}}
                 <span>
                   <DateForVersion
                     @version={{@deprecation.until}}
                     as |date display|
                   >
-                    released
+                    (released
                     <span class="font-mono"><time
                         datetime={{date}}
-                      >{{display}}</time></span>
+                      >{{display}}</time></span>)
                   </DateForVersion>
                 </span>
               {{/if}}
@@ -104,10 +94,9 @@ export default class DeprecationListItem extends Component<DeprecationListItemSi
         <div>
           {{! NOTE: This is a box that can be displayed to the right, but is not
           currently used for anything but debugging. }}
-          {{@deprecation.project}}
-          <br />
           <a
             href="https://deprecations.emberjs.com/id/{{@deprecation.id}}"
+            class="link"
           >OLD</a>
         </div>
 

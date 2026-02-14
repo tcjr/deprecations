@@ -10,6 +10,12 @@ import { tracked } from '@glimmer/tracking';
 import FilteredDeprecations from '#app/components/filtered-deprecations.gts';
 import SearchIcon from '#app/components/icons/search.gts';
 
+const ALL_PROJECTS = ['ember', 'ember-data', 'ember-cli'];
+
+function eq<T>(a: T, b: T) {
+  return a === b;
+}
+
 interface AllDeprecationsSignature {
   Args: {
     model: {
@@ -20,11 +26,21 @@ interface AllDeprecationsSignature {
 
 export default class AllDeprecations extends Component<AllDeprecationsSignature> {
   @tracked searchText: string = '';
+  @tracked filterProject: string = '';
 
   searchInput = (evt: Event) => {
     const searchText = (evt.target as HTMLInputElement).value;
-    console.log('SEARCH: ', searchText);
     this.searchText = searchText;
+  };
+
+  projectInput = (evt: Event) => {
+    console.log(evt);
+    const selectedValue = (evt.target as HTMLInputElement).value;
+    if (selectedValue === 'all') {
+      this.filterProject = '';
+    } else {
+      this.filterProject = selectedValue;
+    }
   };
 
   <template>
@@ -33,37 +49,62 @@ export default class AllDeprecations extends Component<AllDeprecationsSignature>
       <:loading> <h2>Loading deprecations...</h2> </:loading>
       <:content as |response|>
 
-        <label class="input">
-          <SearchIcon />
-          <input
-            type="search"
-            placeholder="Search"
-            {{on "input" this.searchInput}}
-          />
-        </label>
+        <form>
+          <label class="input">
+            <SearchIcon />
+            <input
+              type="search"
+              placeholder="Search"
+              {{on "input" this.searchInput}}
+            />
+          </label>
+
+          <div class="join">
+            <input
+              class="join-item btn"
+              type="radio"
+              name="projects"
+              value="all"
+              aria-label="All projects"
+              {{on "change" this.projectInput}}
+              checked={{eq this.filterProject ""}}
+            />
+            {{#each ALL_PROJECTS as |project|}}
+              <input
+                class="join-item btn"
+                type="radio"
+                name="projects"
+                value={{project}}
+                aria-label={{project}}
+                {{on "change" this.projectInput}}
+                checked={{eq this.filterProject project}}
+              />
+            {{/each}}
+          </div>
+        </form>
 
         <FilteredDeprecations
           @unfiltered={{response.data}}
           @search={{this.searchText}}
+          @project={{this.filterProject}}
           as |deprecations rawresults|
         >
-          {{log "Filtered raw results" rawresults}}
 
           <div class="py-4">
-            Deprecations:
             {{deprecations.length}}
-            /
+            of
             {{response.data.length}}
+            deprecations
           </div>
           <ol>
             {{#each rawresults as |rawresult|}}
               {{!log "raw result" rawresult}}
               <li>
-                {{#if rawresult.exact}}
-                  <div>EXACT MATCH</div>
-                {{/if}}
                 <div class="pb-4">
-                  <DeprecationListItem @deprecation={{rawresult.deprecation}} />
+                  <DeprecationListItem
+                    @deprecation={{rawresult.deprecation}}
+                    data-score={{rawresult.score}}
+                  />
                 </div>
               </li>
             {{/each}}
