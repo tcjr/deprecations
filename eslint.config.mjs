@@ -28,6 +28,7 @@ import babelParser from '@babel/eslint-parser/experimental-worker';
 
 import markdown from '@eslint/markdown';
 import frontmatterSchema from 'eslint-plugin-markdown-frontmatter-schema';
+const FULL_VERSION = '^\\d+\\.\\d+\\.\\d+$';
 
 const parserOptions = {
   esm: {
@@ -146,8 +147,21 @@ export default defineConfig([
             type: 'object',
             properties: {
               title: { type: 'string' },
-              since: { type: 'string' },
-              until: { type: 'string' },
+              since: {
+                type: 'string',
+                // We want to ensure that since version strings are either
+                // full, 3-part versions OR the two special strings.
+                // See also: https://github.com/ember-learn/deprecation-app/issues/902
+                oneOf: [
+                  { pattern: FULL_VERSION },
+                  { enum: ['Upcoming Features', 'Glimmer Internals'] },
+                ],
+              },
+              until: {
+                type: 'string',
+                // Until strings need to be 3-parts
+                pattern: FULL_VERSION,
+              },
               displayId: { type: 'string' },
             },
             required: ['title', 'since', 'until'],
