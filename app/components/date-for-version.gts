@@ -16,12 +16,11 @@ export interface DateForVersionSignature {
 
 export default class DateForVersion extends Component<DateForVersionSignature> {
   get dateParts() {
-    const iso = getDateForVersion(this.args.version);
+    const date = getDateForVersion(this.args.version);
 
-    const date = new Date(iso);
     const terse = new Intl.DateTimeFormat().format(date);
-    return { iso, terse };
+    return { full: date.toISOString(), terse };
   }
 
-  <template>{{yield this.dateParts.iso this.dateParts.terse}}</template>
+  <template>{{yield this.dateParts.full this.dateParts.terse}}</template>
 }
