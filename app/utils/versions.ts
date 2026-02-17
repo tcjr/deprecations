@@ -1,9 +1,10 @@
 interface VersionInfo {
+  id: string;
   released: string;
   lts?: boolean;
 }
 // Quick and dirty table of versions used in the app
-const DATE_FOR_VERSION: Record<string, VersionInfo> = {
+const DATE_FOR_VERSION: Record<string, Omit<VersionInfo, 'id'>> = {
   // TODO: find the dates for these two
   'Glimmer Internals': { released: '1969-02-01T19:31:40Z' },
   'Upcoming Features': { released: '1969-02-01T19:31:40Z' },
@@ -73,7 +74,14 @@ const DATE_FOR_VERSION: Record<string, VersionInfo> = {
   '7.0.0': { released: '2027-01-01T00:00:00Z' },
 };
 
+export const VERSIONS = Object.entries(DATE_FOR_VERSION).map(([id, versionInfo]) => ({
+  id,
+  lts: false, // Default to false if not specified
+  ...versionInfo,
+}));
+
 export function getDateForVersion(v: string): string {
-  const versionInfo = DATE_FOR_VERSION[v];
+  const versionInfo = VERSIONS.find((version) => version.id === v);
   return versionInfo?.released ?? '';
 }
+
